@@ -1,0 +1,45 @@
+@model OrderModel
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-2">Create order</h1>
+                <p class="text-muted mb-4">The product price is taken from the database and stock is reduced after the order is saved.</p>
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="CustomerId" class="form-label">Customer</label>
+                        <select asp-for="CustomerId" class="form-select" asp-items="@(new SelectList(Model.Customers, "Id", "Name"))">
+                            <option value="0">Select a customer</option>
+                        </select>
+                        <span asp-validation-for="CustomerId" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ProductId" class="form-label">Product</label>
+                        <select asp-for="ProductId" class="form-select" asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))">
+                            <option value="0">Select an in-stock product</option>
+                        </select>
+                        <span asp-validation-for="ProductId" class="text-danger"></span>
+                        @if (Model.Products.Count == 0)
+                        {
+                            <div class="form-text text-danger">Add an active product with stock before creating an order.</div>
+                        }
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Quantity" class="form-label"></label>
+                        <input asp-for="Quantity" class="form-control" min="1" />
+                        <span asp-validation-for="Quantity" class="text-danger"></span>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Place order</button>
+                    <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,64 @@
+@model DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+    var cards = new[]
+    {
+        new { Label = "Categories", Count = Model.CategoryCount, Controller = "Category", Icon = "CA", Description = "Organize your products" },
+        new { Label = "Products", Count = Model.ProductCount, Controller = "Product", Icon = "PR", Description = "Manage your inventory" },
+        new { Label = "Customers", Count = Model.CustomerCount, Controller = "Customer", Icon = "CU", Description = "View customer accounts" },
+        new { Label = "Orders", Count = Model.OrderCount, Controller = "Order", Icon = "OR", Description = "Track store orders" }
+    };
+}
+
+<section class="admin-dashboard">
+<div class="admin-page-heading">
+    <div>
+        <p class="admin-eyebrow">STORE OVERVIEW</p>
+        <h1>Dashboard</h1>
+        <p class="admin-page-description">A clear view of your store and its day-to-day operations.</p>
+    </div>
+    <a class="btn btn-primary admin-primary-action" asp-controller="Order" asp-action="Create"><span aria-hidden="true">+</span> <span>Create order</span></a>
+</div>
+
+<div class="row g-3 admin-stat-grid">
+    @foreach (var card in cards)
+    {
+        <div class="col-sm-6 col-xl-3">
+            <a class="admin-stat-card" asp-controller="@card.Controller" asp-action="Index">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-icon">@card.Icon</span>
+                    <span class="admin-stat-arrow" aria-hidden="true">&nearr;</span>
+                </div>
+                <div class="admin-stat-label">@card.Label</div>
+                <div class="admin-stat-count">@card.Count</div>
+                <div class="admin-stat-description">@card.Description</div>
+            </a>
+        </div>
+    }
+</div>
+
+<section class="admin-panel-card admin-quick-actions">
+    <div class="admin-panel-heading">
+        <div>
+            <p class="admin-eyebrow">GET STARTED</p>
+            <h2>Quick actions</h2>
+        </div>
+        <span class="admin-panel-hint">Common store tasks</span>
+    </div>
+    <div class="admin-action-grid">
+        <a class="admin-action-link" asp-controller="Category" asp-action="Create">
+            <span class="admin-action-mark">CA</span><span><strong>Add category</strong><small>Organize your catalog</small></span><span class="admin-action-arrow">&rarr;</span>
+        </a>
+        <a class="admin-action-link" asp-controller="Product" asp-action="Create">
+            <span class="admin-action-mark">PR</span><span><strong>Add product</strong><small>Grow your collection</small></span><span class="admin-action-arrow">&rarr;</span>
+        </a>
+        <a class="admin-action-link" asp-controller="Customer" asp-action="Create">
+            <span class="admin-action-mark">CU</span><span><strong>Add customer</strong><small>Create a store record</small></span><span class="admin-action-arrow">&rarr;</span>
+        </a>
+        <a class="admin-action-link" asp-controller="Order" asp-action="Create">
+            <span class="admin-action-mark">OR</span><span><strong>Create order</strong><small>Record a customer order</small></span><span class="admin-action-arrow">&rarr;</span>
+        </a>
+    </div>
+</section>
+</section>

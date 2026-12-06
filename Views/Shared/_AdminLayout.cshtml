@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - InterviewEcommerce Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/InterviewEcommerce.styles.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var adminName = Context.Session.GetString("AdminName") ?? "Administrator";
+        var adminInitial = string.IsNullOrWhiteSpace(adminName) ? "A" : adminName.Substring(0, 1).ToUpperInvariant();
+    }
+
+    <header class="admin-topbar">
+        <div class="admin-topbar-brand">
+            <a class="admin-brand" asp-controller="Dashboard" asp-action="Index">
+                <span class="admin-brand-mark">IE</span>
+                <span>
+                    <strong>InterviewEcommerce</strong>
+                    <small>STORE ADMIN</small>
+                </span>
+            </a>
+        </div>
+
+        <div class="admin-topbar-actions">
+            <a class="admin-store-link" asp-controller="Home" asp-action="Index">View storefront</a>
+            <div class="admin-user">
+                <span class="admin-user-avatar">@adminInitial</span>
+                <span class="admin-user-name">@adminName</span>
+            </div>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button class="btn btn-sm admin-logout" type="submit">Logout</button>
+            </form>
+        </div>
+
+        <button class="admin-menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#adminSidebar"
+                aria-controls="adminSidebar" aria-expanded="false" aria-label="Toggle admin menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <div class="admin-app">
+        <aside class="admin-sidebar collapse" id="adminSidebar">
+            <div class="admin-sidebar-caption">WORKSPACE</div>
+            <nav class="admin-nav" aria-label="Admin navigation">
+                <a class="admin-nav-link @(currentController == "Dashboard" ? "active" : "")"
+                   asp-controller="Dashboard" asp-action="Index">
+                    <span class="admin-nav-icon">OV</span><span>Overview</span>
+                </a>
+
+                <div class="admin-sidebar-caption admin-sidebar-section">MANAGE STORE</div>
+                <a class="admin-nav-link @(currentController == "Category" ? "active" : "")"
+                   asp-controller="Category" asp-action="Index">
+                    <span class="admin-nav-icon">CA</span><span>Categories</span>
+                </a>
+                <a class="admin-nav-link @(currentController == "Product" ? "active" : "")"
+                   asp-controller="Product" asp-action="Index">
+                    <span class="admin-nav-icon">PR</span><span>Products</span>
+                </a>
+                <a class="admin-nav-link @(currentController == "Customer" ? "active" : "")"
+                   asp-controller="Customer" asp-action="Index">
+                    <span class="admin-nav-icon">CU</span><span>Customers</span>
+                </a>
+                <a class="admin-nav-link @(currentController == "Order" ? "active" : "")"
+                   asp-controller="Order" asp-action="Index">
+                    <span class="admin-nav-icon">OR</span><span>Orders</span>
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+                <div class="admin-sidebar-help">
+                    <span class="admin-help-mark">?</span>
+                    <div><strong>Store workspace</strong><small>Manage your business in one place.</small></div>
+                </div>
+                <a class="admin-sidebar-store" asp-controller="Home" asp-action="Index">&larr; Back to storefront</a>
+            </div>
+        </aside>
+
+        <div class="admin-main-column">
+            @if (TempData["Success"] is string success)
+            {
+                <div class="admin-alert-wrap">
+                    <div class="alert alert-success alert-dismissible fade show mb-0" role="alert">
+                        @success
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="admin-alert-wrap">
+                    <div class="alert alert-danger alert-dismissible fade show mb-0" role="alert">
+                        @error
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            }
+
+            <main class="admin-main">
+                @RenderBody()
+            </main>
+
+            <footer class="admin-footer">
+                <span>&copy; @DateTime.Now.Year InterviewEcommerce</span>
+                <span>Store management workspace</span>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

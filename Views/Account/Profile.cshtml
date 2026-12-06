@@ -1,0 +1,54 @@
+@model CustomerModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<section class="container account-page">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <span class="store-eyebrow">MY ACCOUNT</span>
+            <h1 class="h2 mt-1 mb-0">Profile</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-secondary" asp-controller="Store" asp-action="MyOrders">My orders</a>
+            <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Continue shopping</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-4">Personal details</h2>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3 text-muted">Name</dt>
+                        <dd class="col-sm-9 fw-semibold">@Model.Name</dd>
+
+                        <dt class="col-sm-3 text-muted">Email</dt>
+                        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Email) ? "Not provided" : Model.Email)</dd>
+
+                        <dt class="col-sm-3 text-muted">Mobile</dt>
+                        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Mobile) ? "Not provided" : Model.Mobile)</dd>
+
+                        <dt class="col-sm-3 text-muted">Address</dt>
+                        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Address) ? "Not provided" : Model.Address)</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h5">Account actions</h2>
+                    <div class="d-grid gap-2 mt-3">
+                        <a class="btn btn-outline-primary" asp-controller="Store" asp-action="Cart">View cart</a>
+                        <a class="btn btn-outline-primary" asp-controller="Store" asp-action="MyOrders">View orders</a>
+                        <form asp-action="Logout" method="post">
+                            <button class="btn btn-outline-danger w-100" type="submit">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

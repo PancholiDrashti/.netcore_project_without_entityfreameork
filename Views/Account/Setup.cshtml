@@ -1,0 +1,45 @@
+@model AdminSetupModel
+@{
+    ViewData["Title"] = "Initial Admin Setup";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-sm-10 col-md-7 col-lg-5">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4 p-md-5">
+                <span class="badge text-bg-primary mb-3">First-time setup</span>
+                <h1 class="h3 mb-2">Create admin account</h1>
+                <p class="text-muted mb-4">This setup page is disabled after the first admin is created.</p>
+                <form asp-action="Setup" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Full name</label>
+                        <input asp-for="Name" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <div class="form-text">Use at least 8 characters.</div>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirm password</label>
+                        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                    <button class="btn btn-primary w-100" type="submit">Create admin and continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

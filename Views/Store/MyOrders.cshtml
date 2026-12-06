@@ -1,0 +1,45 @@
+@model List<OrderModel>
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<section class="container account-page">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <span class="store-eyebrow">YOUR ACCOUNT</span>
+            <h1 class="h2 mt-1 mb-0">My orders</h1>
+        </div>
+        <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">Continue shopping</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="store-empty-state">
+            <h2 class="h4">No orders yet</h2>
+            <p class="text-muted">Your placed orders will appear here.</p>
+            <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Browse products</a>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light"><tr><th>Order</th><th>Date</th><th>Items</th><th>Status</th><th class="text-end">Total</th></tr></thead>
+                    <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">#@order.Id</td>
+                            <td>@order.OrderDate.ToString("g")</td>
+                            <td>@order.ProductName</td>
+                            <td><span class="badge text-bg-warning">@order.Status</span></td>
+                            <td class="text-end fw-semibold">₹@order.TotalAmount.ToString("0.00")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</section>

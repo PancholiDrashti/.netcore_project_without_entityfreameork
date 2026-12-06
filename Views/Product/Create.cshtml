@@ -1,0 +1,60 @@
+@model InterviewEcommerce.Models.ProductModel
+
+<h2>Add Product</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label>Category</label>
+
+        <select asp-for="CategoryId"
+                class="form-control"
+                asp-items="@(new SelectList(Model.Categories,
+                "Id", "CategoryName"))">
+            <option value="">Select Category</option>
+        </select>
+
+        <span asp-validation-for="CategoryId"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Product Name</label>
+        <input asp-for="ProductName" class="form-control" />
+        <span asp-validation-for="ProductName"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Quantity</label>
+        <input asp-for="Quantity" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Description"
+                  class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <input asp-for="Status" type="checkbox" />
+        <label>Active</label>
+    </div>
+
+    <button class="btn btn-success">Save</button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Back
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

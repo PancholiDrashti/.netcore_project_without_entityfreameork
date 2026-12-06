@@ -1,0 +1,22 @@
+@model CustomerModel
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Mobile" class="form-label"></label>
+    <input asp-for="Mobile" class="form-control" type="tel" inputmode="numeric" pattern="[0-9]{10}"
+           minlength="10" maxlength="10" autocomplete="tel-national" data-digits-only />
+    <span asp-validation-for="Mobile" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Address" class="form-label"></label>
+    <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Address" class="text-danger"></span>
+</div>
