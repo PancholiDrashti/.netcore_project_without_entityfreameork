@@ -3,7 +3,7 @@ using InterviewEcommerce.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using MySqlConnector;
-
+ 
 namespace InterviewEcommerce.Controllers;
 
 public sealed class AccountController : Controller
