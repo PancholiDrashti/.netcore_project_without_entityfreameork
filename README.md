@@ -1,0 +1,2 @@
+# .netcore_project_without_entityfreameork
+Interview
